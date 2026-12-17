@@ -6,6 +6,7 @@ namespace SuperKernel\Annotator\Tests\Unit;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use RuntimeException;
+use stdClass;
 use SuperKernel\Annotator\AnnotationCollector;
 use SuperKernel\Annotator\Cache\AnnotationCache;
 use SuperKernel\Annotator\Cache\AnnotationPublisher;
@@ -146,12 +147,12 @@ final class ScanDiagnosticsTest extends TestCase
             ],
             'exception_type' => [
                 '',
-                new RuntimeException('not scalar'),
+                new stdClass(),
             ],
             'message' => [
                 null,
                 [],
-                new RuntimeException('not scalar'),
+                new stdClass(),
             ],
         ] as $field => $values) {
             foreach ($values as $index => $value) {
