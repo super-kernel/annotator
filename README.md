@@ -142,7 +142,7 @@ GET / -> Src\Http\PageController::home
 
 ## Documentation
 
-The developer documentation describes every query with complete examples, the diagnostics, restoration without a container, publishing records, and the generated files: [SuperKernel Annotator](https://github.com/super-kernel/.github/blob/main/docs/components/annotator.md).
+The developer documentation describes every query with complete examples, the diagnostics, restoration without a container, publishing records, and the generated files: [SuperKernel Annotator](https://github.com/super-kernel/.github/blob/main/docs/en/components/annotator.md).
 
 ## License
 

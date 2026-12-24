@@ -142,7 +142,7 @@ GET / -> Src\Http\PageController::home
 
 ## 文档
 
-开发者文档用完整示例介绍每一种查询、诊断、不使用容器的恢复、发布记录以及生成的文件：[SuperKernel Annotator](https://github.com/super-kernel/.github/blob/main/docs/components/annotator.zh-CN.md)。
+开发者文档用完整示例介绍每一种查询、诊断、不使用容器的恢复、发布记录以及生成的文件：[SuperKernel Annotator](https://github.com/super-kernel/.github/blob/main/docs/zh-CN/components/annotator.md)。
 
 ## 许可证
 
