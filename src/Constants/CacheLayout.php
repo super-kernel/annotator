@@ -6,6 +6,8 @@ namespace SuperKernel\Annotator\Constants;
 
 /**
  * Names the annotation cache entries below the vendor `.cache` directory.
+ *
+ * @internal
  */
 enum CacheLayout: string
 {

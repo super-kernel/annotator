@@ -7,6 +7,9 @@ namespace SuperKernel\Annotator\Model;
 use SuperKernel\Contract\PackageAnnotationsInterface;
 use SuperKernel\Contract\ScanDiagnosticsInterface;
 
+/**
+ * Holds one package's collected class, method, and property attributes and the classes skipped during collection.
+ */
 final readonly class PackageAnnotations implements PackageAnnotationsInterface, ScanDiagnosticsInterface
 {
     /**

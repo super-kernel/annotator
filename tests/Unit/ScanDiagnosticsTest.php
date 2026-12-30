@@ -9,6 +9,7 @@ use RuntimeException;
 use stdClass;
 use SuperKernel\Annotator\AnnotationCollector;
 use SuperKernel\Annotator\Cache\AnnotationCache;
+use SuperKernel\Annotator\Cache\AnnotationCacheWriter;
 use SuperKernel\Annotator\Cache\AnnotationPublisher;
 use SuperKernel\Annotator\Cache\SerializedPackageAnnotations;
 use SuperKernel\Annotator\Cache\SerializedPackageReferences;
@@ -108,7 +109,7 @@ final class ScanDiagnosticsTest extends TestCase
         $cache = new AnnotationCache($vendor);
         $record = new PackageAnnotations('acme/fixture', null, $classes, [], [], $diagnostics);
         try {
-            $cache->write($manager, [
+            new AnnotationCacheWriter($vendor)->write($manager, [
                 $record,
             ]);
             self::fail('Invalid diagnostics must never be published.');
@@ -238,7 +239,7 @@ final class ScanDiagnosticsTest extends TestCase
         $second = self::diagnostic();
         $second['package'] = 'other/package';
         $this->expectException(AnnotationCacheException::class);
-        new AnnotationCache(new TemporaryVendorDirectory())->write($manager, [
+        new AnnotationCacheWriter(new TemporaryVendorDirectory())->write($manager, [
             new PackageAnnotations('acme/fixture', null, [], [], [], [
                 self::diagnostic(),
             ]),
@@ -255,8 +256,9 @@ final class ScanDiagnosticsTest extends TestCase
         $manager = $this->packageManager([
             $this->package('acme/fixture', null),
         ]);
-        $cache = new AnnotationCache(new TemporaryVendorDirectory());
-        $cache->write($manager, [
+        $vendor = new TemporaryVendorDirectory();
+        $cache = new AnnotationCache($vendor);
+        new AnnotationCacheWriter($vendor)->write($manager, [
             new PackageAnnotations('acme/fixture', null, [], [], [], [
                 $row,
             ]),
@@ -288,7 +290,7 @@ final class ScanDiagnosticsTest extends TestCase
         ]);
         $vendor = new TemporaryVendorDirectory();
         $cache = new AnnotationCache($vendor);
-        $cache->write($manager, [
+        new AnnotationCacheWriter($vendor)->write($manager, [
             new PackageAnnotations('acme/fixture', null, [], [], [], [
                 self::diagnostic(),
             ]),

@@ -8,6 +8,11 @@ use SuperKernel\Annotator\Cache\Validation\AttributeMapValidator;
 use SuperKernel\Annotator\Cache\Validation\PackageDiagnosticsValidator;
 use SuperKernel\Annotator\Model\PackageAnnotations;
 
+/**
+ * Serialized form of one package record in the annotation cache.
+ *
+ * @internal
+ */
 final readonly class SerializedPackageAnnotations
 {
     private const int SCHEMA_VERSION = 4;
