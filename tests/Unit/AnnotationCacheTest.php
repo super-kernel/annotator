@@ -7,6 +7,7 @@ namespace SuperKernel\Annotator\Tests\Unit;
 use PHPUnit\Framework\Attributes\DataProvider;
 use ReflectionClass;
 use SuperKernel\Annotator\Cache\AnnotationCache;
+use SuperKernel\Annotator\Cache\AnnotationCacheWriter;
 use SuperKernel\Annotator\Cache\AnnotationPublisher;
 use SuperKernel\Annotator\Cache\SerializedPackageAnnotations;
 use SuperKernel\Annotator\Cache\SerializedPackageReferences;
@@ -62,9 +63,10 @@ final class AnnotationCacheTest extends TestCase
         ]);
         $vendorDir = new TemporaryVendorDirectory();
         $cache = new AnnotationCache($vendorDir);
+        $writer = new AnnotationCacheWriter($vendorDir);
         $record = self::record('acme/fixture', 'reference-a');
 
-        $cache->write($manager, [
+        $writer->write($manager, [
             $record,
         ]);
 
@@ -108,14 +110,14 @@ final class AnnotationCacheTest extends TestCase
         $vendorDir = new TemporaryVendorDirectory();
         $vendorDir->write('build.json', 'build stamp');
         $vendorDir->write('metadata.ser', 'package metadata');
-        $cache = new AnnotationCache($vendorDir);
-        $cache->write($this->packageManager([
+        $writer = new AnnotationCacheWriter($vendorDir);
+        $writer->write($this->packageManager([
             $this->package('acme/fixture', null),
         ]), [
             self::record('acme/fixture', null),
         ]);
 
-        $cache->invalidate();
+        $writer->invalidate();
 
         self::assertSame([
             'build.json'   => 'build stamp',
@@ -129,21 +131,21 @@ final class AnnotationCacheTest extends TestCase
     public function testFailedPublicationPreservesTheReferenceStubAndRemovesTemporaryFiles(): void
     {
         $vendorDir = new TemporaryVendorDirectory();
-        $cache = new AnnotationCache($vendorDir);
+        $writer = new AnnotationCacheWriter($vendorDir);
         $manager = $this->packageManager([
             $this->package('acme/fixture', null),
         ]);
         $records = [
             self::record('acme/fixture', null),
         ];
-        $cache->write($manager, $records);
+        $writer->write($manager, $records);
         $original = $vendorDir->read('packages.ser');
         $path = $vendorDir . '/.cache/annotations/acme/fixture.ser';
         self::assertTrue(unlink($path));
         self::assertTrue(mkdir($path));
 
         try {
-            $cache->write($manager, $records);
+            $writer->write($manager, $records);
             self::fail('A cache file must not replace a directory.');
         } catch (AnnotationCacheException $exception) {
             self::assertStringContainsString('Unable to publish', $exception->getMessage());
@@ -159,10 +161,10 @@ final class AnnotationCacheTest extends TestCase
         $vendorDir = new TemporaryVendorDirectory();
         $target = new TemporaryVendorDirectory();
         self::assertTrue(symlink((string) $target, $vendorDir . '/.cache'));
-        $cache = new AnnotationCache($vendorDir);
+        $writer = new AnnotationCacheWriter($vendorDir);
 
         try {
-            $cache->write($this->packageManager([
+            $writer->write($this->packageManager([
                 $this->package('acme/fixture', null),
             ]), [
                 self::record('acme/fixture', null),
@@ -181,10 +183,11 @@ final class AnnotationCacheTest extends TestCase
     {
         $vendorDir = new TemporaryVendorDirectory();
         $cache = new AnnotationCache($vendorDir);
+        $writer = new AnnotationCacheWriter($vendorDir);
         $initial = $this->packageManager([
             $this->package('acme/fixture', 'reference-a'),
         ]);
-        $cache->write($initial, [
+        $writer->write($initial, [
             self::record('acme/fixture', 'reference-a'),
         ]);
         $changed = $this->packageManager([
@@ -206,7 +209,8 @@ final class AnnotationCacheTest extends TestCase
         ]);
         $vendorDir = new TemporaryVendorDirectory();
         $cache = new AnnotationCache($vendorDir);
-        $cache->write($manager, [
+        $writer = new AnnotationCacheWriter($vendorDir);
+        $writer->write($manager, [
             self::record('acme/fixture', 'reference-a'),
         ]);
         $path = 'annotations/acme/fixture.ser';
@@ -233,11 +237,12 @@ final class AnnotationCacheTest extends TestCase
         $vendorDir->write('packages.ser', 'not-serialized');
         $vendorDir->write('annotations/orphan/package.ser', 'orphan');
         $cache = new AnnotationCache($vendorDir);
+        $writer = new AnnotationCacheWriter($vendorDir);
         $manager = $this->packageManager([
             $this->package('acme/fixture', null),
         ]);
 
-        $cache->write($manager, [
+        $writer->write($manager, [
             self::record('acme/fixture', null),
         ]);
 
@@ -262,10 +267,11 @@ final class AnnotationCacheTest extends TestCase
     {
         $vendorDir = new TemporaryVendorDirectory();
         $cache = new AnnotationCache($vendorDir);
+        $writer = new AnnotationCacheWriter($vendorDir);
         $manager = $this->packageManager([
             $this->package('acme/fixture', null),
         ]);
-        $cache->write($manager, [
+        $writer->write($manager, [
             self::record('acme/fixture', null),
         ]);
         $vendorDir->write('metadata.ser', 'package metadata');
@@ -350,7 +356,8 @@ final class AnnotationCacheTest extends TestCase
         ]);
         $vendorDir = new TemporaryVendorDirectory();
         $cache = new AnnotationCache($vendorDir);
-        $cache->write($manager, [
+        $writer = new AnnotationCacheWriter($vendorDir);
+        $writer->write($manager, [
             self::record('acme/fixture', null),
         ]);
         $vendorDir->write(
@@ -368,10 +375,10 @@ final class AnnotationCacheTest extends TestCase
     public function testDeletesARecordRemovedFromTheReferenceStub(): void
     {
         $vendorDir = new TemporaryVendorDirectory();
-        $cache = new AnnotationCache($vendorDir);
+        $writer = new AnnotationCacheWriter($vendorDir);
         $first = $this->package('acme/first', 'first');
         $second = $this->package('acme/second', 'second');
-        $cache->write(
+        $writer->write(
             $this->packageManager([
                 $first,
                 $second,
@@ -382,7 +389,7 @@ final class AnnotationCacheTest extends TestCase
             ],
         );
 
-        $cache->write(
+        $writer->write(
             $this->packageManager([
                 $first,
             ]),

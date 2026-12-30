@@ -6,6 +6,11 @@ namespace SuperKernel\Annotator\Cache;
 
 use function is_string;
 
+/**
+ * Serialized form of the package-reference index of the annotation cache.
+ *
+ * @internal
+ */
 final readonly class SerializedPackageReferences
 {
     /**

@@ -12,6 +12,12 @@ use SuperKernel\Contract\ScanDiagnosticsInterface;
 use function strtolower;
 use function usort;
 
+/**
+ * Answers attribute queries over a set of package records, such as the records that `skernel build` published.
+ *
+ * Create one directly in a test with `new AnnotationCollector($packages)`; when two packages list one class, method,
+ * or property, the first package wins.
+ */
 final readonly class AnnotationCollector implements AnnotationCollectorInterface, ScanDiagnosticsInterface
 {
     /** @var list<array{sequence: int, package: string, class: string, exception_type: string, message: string}> */

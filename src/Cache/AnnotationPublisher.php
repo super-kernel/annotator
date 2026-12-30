@@ -24,11 +24,11 @@ use const SORT_STRING;
  */
 final readonly class AnnotationPublisher
 {
-    private AnnotationCache $cache;
+    private AnnotationCacheWriter $cache;
 
     public function __construct(VendorDirInterface $vendorDir)
     {
-        $this->cache = new AnnotationCache($vendorDir);
+        $this->cache = new AnnotationCacheWriter($vendorDir);
     }
 
     /**

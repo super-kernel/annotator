@@ -34,6 +34,9 @@ final readonly class AttributeMetadata implements AttributeMetadataInterface
     /**
      * @param T                  $attribute
      * @param list<class-string> $types     Attribute class, parent classes, and implemented interfaces
+     *
+     * @throws InvalidArgumentException When the Attribute cannot be serialized and restored, or a captured type is
+     *                                  empty or not assignable from the Attribute
      */
     public function __construct(object $attribute, array $types = [])
     {
@@ -96,6 +99,9 @@ final readonly class AttributeMetadata implements AttributeMetadataInterface
         ];
     }
 
+    /**
+     * @throws UnexpectedValueException When the serialized metadata is malformed or does not restore its Attribute
+     */
     public function __unserialize(array $data): void
     {
         $name = $data['name'] ?? null;
