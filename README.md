@@ -107,7 +107,7 @@ Build the project and run the script:
 
 ```bash
 skernel build
-php bin/routes.php
+skernel php bin/routes.php
 ```
 
 It prints:

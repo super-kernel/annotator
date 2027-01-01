@@ -107,7 +107,7 @@ foreach ($collector->getMethodsWithAttribute(Route::class) as $class => $methods
 
 ```bash
 skernel build
-php bin/routes.php
+skernel php bin/routes.php
 ```
 
 它会打印：
